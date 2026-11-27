@@ -15,6 +15,7 @@ SPI_Student_Portal/
 │   └── js/
 │       ├── login/          validation.js, modals.js, auth.js, main.js
 │       └── portal/         core.js, data.js, profile.js, views.js, router.js, auth.js
+├── assets/map/             Campus Navigator (Leaflet map, shown in the portal's "Campus Map" tab)
 ├── backend/                PHP endpoints: login, register, forgot, guest, logout, session, helpers, db
 └── database/schema.sql     MySQL tables (users, password_resets)
 ```
@@ -26,4 +27,5 @@ SPI_Student_Portal/
 4. Create an account, log in, and you land on the portal.
 
 The portal is protected: if you are not logged in, `portal.html` sends you back to `index.html`.
+The "Campus Map" tab loads `assets/map/index.html`. Edit `assets/map/script.js` (CAMPUS, METERS_PER_PX, ROOM_NAMES) to line it up with real GPS and name the rooms. It needs internet for the Leaflet CDN.
 Portal subjects, schedule and grades are sample data in `assets/js/portal/data.js`.

@@ -32,6 +32,7 @@
     <a href="#overview" data-tab="overview">Overview</a>
     <a href="#schedule" data-tab="schedule">Schedule</a>
     <a href="#grades" data-tab="grades">Grades</a>
+    <a href="#map" data-tab="map">Campus Map</a>
   </nav>
 
   <section id="overview" class="stack" hidden>
@@ -91,6 +92,13 @@
         <tbody id="grade-rows"></tbody>
         <tfoot><tr><td>Total units</td><td class="num" id="units">–</td><td></td><td></td><td></td></tr></tfoot>
       </table>
+    </div>
+  </section>
+
+  <section id="map" class="stack" hidden>
+    <h2>Campus map</h2>
+    <div class="map-frame">
+      <iframe id="map-iframe" title="Campus Navigator map" allow="geolocation" loading="lazy"></iframe>
     </div>
   </section>
 

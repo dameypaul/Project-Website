@@ -1,0 +1,179 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+:root {
+    --ink: #1d2b36;
+    --paper: #ffffff;
+    --line: #d9e1e6;
+    --accent: #2e7d32;
+    --danger: #b3321f;
+}
+
+/* The map is the site plan: white outside, yellow walkable area inside */
+#map {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    background: #ffffff;
+}
+
+/* ---------- Left-corner menu ---------- */
+#trip {
+    position: fixed;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+}
+
+#menu-btn {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+    cursor: pointer;
+}
+
+#panel {
+    width: min(340px, calc(100vw - 24px));
+    max-height: 62vh;
+    overflow-y: auto;
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
+}
+#panel[hidden] { display: none; }
+#panel h2 { margin: 8px 0 6px; font-size: 15px; }
+
+#next-info { margin: 0 0 4px; font-weight: 600; }
+.gps-status { margin: 0 0 10px; font-size: 12px; color: #5c6b76; }
+
+#route-list { margin: 0 0 4px; padding-left: 22px; }
+#route-list li {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+}
+#route-list li.is-me { color: var(--accent); font-weight: 600; }
+#route-list li.step { padding: 0; }
+.step-btn {
+    flex: 1;
+    text-align: left;
+    border: 0;
+    background: none;
+    padding: 6px 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.step-btn.active { font-weight: 600; color: var(--accent); }
+
+.actions { display: grid; gap: 8px; }
+.room-choices { grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
+.choice-heading { grid-column: 1 / -1; margin: 4px 0 0; font-size: 12px; font-weight: 700; color: #5c6b76; }
+.actions button {
+    border: 1px solid var(--accent);
+    background: var(--paper);
+    color: var(--accent);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.actions button.active,
+.actions button:hover:not(:disabled) { background: var(--accent); color: #fff; }
+button:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+/* ---------- Floor switcher (right edge of the map) ---------- */
+#floors {
+    position: fixed;
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font: 15px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#floors button {
+    border: 2px solid var(--accent);
+    background: var(--paper);
+    color: var(--accent);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+}
+#floors button.active { background: var(--accent); color: #fff; }
+
+/* ---------- Map markers ---------- */
+.me-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1a73e8;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, .35), 0 1px 4px rgba(0, 0, 0, .4);
+}
+.me-tag { position: absolute; left: 30px; top: 0; border-color: #1a73e8; color: #1a73e8; }
+
+.stop-pin {
+    width: 30px;
+    height: 30px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: #d1432f;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font: 700 13px system-ui, sans-serif;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+}
+
+.stairs-pin {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: #5c6b76;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+}
+
+/* Room names sit on top of their block */
+.blk { position: relative; width: 0; height: 0; }
+.room-label {
+    background: rgba(255, 255, 255, .94);
+    color: #1d2b36;
+    border: 1px solid #8a7f76;
+    border-radius: 6px;
+    padding: 1px 5px;
+    font: 600 11px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+}
+.blk .room-label { position: absolute; transform: translate(-50%, -50%); }
+.blk .room-label.is-dest { background: #d1432f; border-color: #d1432f; color: #fff; z-index: 5; }
+/* zoomed out: hide names (except the chosen room) so they don't pile up */
+#map.zoom-low .blk .room-label:not(.is-dest) { display: none; }
+
+#map.floor-2 .leaflet-tile-pane { filter: grayscale(.75) brightness(.9); }

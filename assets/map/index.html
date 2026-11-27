@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Navigator</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+        {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
+    </script>
+
+    <script type="module" src="./script.js"></script>
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <!-- Floor switcher: changes the whole map -->
+    <div id="floors" role="group" aria-label="Choose floor">
+        <button type="button" data-floor="2">2nd Floor</button>
+        <button type="button" data-floor="1">1st Floor</button>
+    </div>
+
+    <!-- Left-corner option menu -->
+    <div id="trip">
+        <div id="panel">
+            <p id="next-info" aria-live="polite">Pick a room to start navigating.</p>
+            <p id="gps-status" class="gps-status" aria-live="polite">Waiting for GPS…</p>
+
+            <h2>Where do you want to go?</h2>
+            <div id="room-choices" class="actions room-choices"></div>
+
+            <h2>Your route</h2>
+            <ol id="route-list"></ol>
+        </div>
+
+        <button id="menu-btn" type="button" aria-expanded="true" aria-controls="panel">Campus Navigator</button>
+    </div>
+
+</body>
+</html>
